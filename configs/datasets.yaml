@@ -1,0 +1,117 @@
+# Dataset-Specific Configurations for SAG-MoE
+# Contains pre-configured settings for all benchmark datasets
+
+datasets:
+  ETTh1:
+    data_name: ETTh1
+    root_path: ./dataset/ETT-small/
+    data_path: ETTh1.csv
+    num_variables: 7
+    freq: h
+    features: M
+    description: "Electricity Transformer Temperature (hourly)"
+    
+  ETTh2:
+    data_name: ETTh2
+    root_path: ./dataset/ETT-small/
+    data_path: ETTh2.csv
+    num_variables: 7
+    freq: h
+    features: M
+    description: "Electricity Transformer Temperature (hourly)"
+    
+  ETTm1:
+    data_name: ETTm1
+    root_path: ./dataset/ETT-small/
+    data_path: ETTm1.csv
+    num_variables: 7
+    freq: t  # 15 minutes
+    features: M
+    description: "Electricity Transformer Temperature (15-min)"
+    
+  ETTm2:
+    data_name: ETTm2
+    root_path: ./dataset/ETT-small/
+    data_path: ETTm2.csv
+    num_variables: 7
+    freq: t  # 15 minutes
+    features: M
+    description: "Electricity Transformer Temperature (15-min)"
+    
+  Weather:
+    data_name: custom
+    root_path: ./dataset/weather/
+    data_path: weather.csv
+    num_variables: 21
+    freq: t  # 10 minutes
+    features: M
+    description: "Meteorological data (21 variables)"
+    
+  Solar:
+    data_name: custom
+    root_path: ./dataset/solar_AL/
+    data_path: solar_AL.csv
+    num_variables: 137
+    freq: t  # 10 minutes
+    features: M
+    description: "Solar power generation (137 stations)"
+    
+  Electricity:
+    data_name: custom
+    root_path: ./dataset/electricity/
+    data_path: electricity.csv
+    num_variables: 321
+    freq: h
+    features: M
+    description: "Electricity consumption (321 customers)"
+    
+  Traffic:
+    data_name: custom
+    root_path: ./dataset/traffic/
+    data_path: traffic.csv
+    num_variables: 862
+    freq: h
+    features: M
+    description: "Highway occupancy (862 sensors)"
+
+# Recommended hyperparameters by dataset size
+hyperparameters:
+  small:  # N < 10
+    datasets: [ETTh1, ETTh2, ETTm1, ETTm2]
+    d_model: 128
+    d_ff: 256
+    e_layers: 2
+    batch_size: 32
+    learning_rate: 0.0001
+    
+  medium:  # 10 ≤ N < 100
+    datasets: [Weather]
+    d_model: 128
+    d_ff: 256
+    e_layers: 2
+    batch_size: 32
+    learning_rate: 0.0001
+    
+  large:  # 100 ≤ N < 500
+    datasets: [Solar, Electricity]
+    d_model: 128
+    d_ff: 256
+    e_layers: 2
+    batch_size: 32
+    learning_rate: 0.0001
+    
+  very_large:  # N ≥ 500
+    datasets: [Traffic]
+    d_model: 128
+    d_ff: 256
+    e_layers: 2
+    batch_size: 16
+    learning_rate: 0.0001
+    use_amp: true  # Recommended for memory efficiency
+
+# Standard prediction horizons
+prediction_horizons: [96, 192, 336, 720]
+
+# Standard lookback window
+lookback_window: 96
+

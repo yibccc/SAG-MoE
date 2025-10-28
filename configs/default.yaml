@@ -1,0 +1,106 @@
+# SAG-MoE Default Configuration
+# This file contains default hyperparameters for SAG-MoE
+
+# Model Architecture
+model:
+  name: SAG_Moe
+  d_model: 128          # Hidden feature dimension (D)
+  d_ff: 256             # FFN dimension (typically 2× or 4× d_model)
+  e_layers: 2           # Number of SAG-MoE layers
+  n_heads: 8            # Number of attention heads (for compatibility)
+  dropout: 0.1          # Dropout rate
+  activation: gelu      # Activation function
+
+# Data Configuration
+data:
+  root_path: ./dataset/ETT-small/
+  data_path: ETTh1.csv
+  data_name: ETTh1
+  features: M           # M: multivariate, S: univariate
+  target: OT            # Target variable for univariate forecasting
+  freq: h               # Frequency: h=hourly, d=daily, etc.
+  
+# Time Series Configuration  
+timeseries:
+  seq_len: 96           # Lookback window length (L)
+  pred_len: 96          # Prediction horizon (P)
+  label_len: 48         # Not used in SAG-MoE (for compatibility)
+  
+# Dataset-specific Variable Counts
+dataset_configs:
+  ETTh1:
+    enc_in: 7
+    dec_in: 7
+    c_out: 7
+  ETTh2:
+    enc_in: 7
+    dec_in: 7
+    c_out: 7
+  ETTm1:
+    enc_in: 7
+    dec_in: 7
+    c_out: 7
+  ETTm2:
+    enc_in: 7
+    dec_in: 7
+    c_out: 7
+  Weather:
+    enc_in: 21
+    dec_in: 21
+    c_out: 21
+  Solar:
+    enc_in: 137
+    dec_in: 137
+    c_out: 137
+  Electricity:
+    enc_in: 321
+    dec_in: 321
+    c_out: 321
+  Traffic:
+    enc_in: 862
+    dec_in: 862
+    c_out: 862
+
+# Training Configuration
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  train_epochs: 20
+  patience: 3           # Early stopping patience
+  lradj: type1          # Learning rate adjustment strategy
+  loss: MSE             # Loss function
+  use_amp: false        # Mixed precision training
+  
+# Optimization
+optimization:
+  optimizer: Adam
+  betas: [0.9, 0.999]
+  weight_decay: 0.0
+  
+# Hardware
+hardware:
+  use_gpu: true
+  gpu: 0
+  use_multi_gpu: false
+  devices: "0,1,2,3"
+  num_workers: 4
+  
+# Experiment
+experiment:
+  itr: 1                # Number of runs for averaging
+  exp_name: MTSF        # Experiment type
+  des: Exp              # Description
+  checkpoints: ./checkpoints/
+  
+# Reproducibility
+seed: 2023
+
+# Additional Options
+options:
+  use_norm: true
+  inverse: false
+  output_attention: false
+  do_predict: false
+  channel_independence: false
+  class_strategy: projection
+
