@@ -1,11 +1,11 @@
 # SAG-MoE: Statistics-Guided Expert Weighting for Multivariate Time Series Forecasting
 
-[![Paper](https://img.shields.io/badge/Paper-Neurocomputing-blue)](https://arxiv.org/abs/placeholder)
+[![Paper](https://img.shields.io/badge/Paper-Preprint-blue)](https://arxiv.org/abs/placeholder)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0.0-orange.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Official PyTorch implementation of **"SAG-MoE: Statistics-Guided Expert Weighting for Multivariate Time Series Forecasting"** published in *Neurocomputing*.
+Official PyTorch implementation of **"SAG-MoE: Statistics-Guided Expert Weighting for Multivariate Time Series Forecasting"** (preprint; under review).
 
 > **Authors**: Bin Xiao*, Zhou Yang*, Xianjie He, Min Wang†, Xinyi Zhang, Shengtong Hu, Yanxue Wu  
 > (*Equal contribution, †Corresponding author)
@@ -478,9 +478,9 @@ If you find SAG-MoE useful for your research, please cite:
 @article{xiao2025sagmoe,
   title={SAG-MoE: Statistics-Guided Expert Weighting for Multivariate Time Series Forecasting},
   author={Xiao, Bin and Yang, Zhou and He, Xianjie and Wang, Min and Zhang, Xinyi and Hu, Shengtong and Wu, Yanxue},
-  journal={Neurocomputing},
+  journal={under review},
   year={2025},
-  publisher={Elsevier}
+  note={Preprint forthcoming}
 }
 ```
 
@@ -510,7 +510,7 @@ We thank the authors of baseline methods and benchmark datasets for making their
 
 ## 🔗 Resources
 
-- 📄 **Paper**: [Neurocomputing (coming soon)](https://arxiv.org/abs/placeholder)
+- 📄 **Paper**: [Preprint (coming soon)](https://arxiv.org/abs/placeholder)
 - 💾 **Datasets**: [Google Drive Link](https://drive.google.com/drive/folders/1ZOYpTUa82_jCcxIdTmyr0LXQfvaM9vIy?usp=sharing)
 - 💻 **Code**: [GitHub Repository](https://github.com/yibccc/SAG-MoE)
 
